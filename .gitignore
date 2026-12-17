@@ -1,0 +1,59 @@
+# Editors and macOS
+.DS_Store
+.vscode/
+.idea/
+.trae/
+jsconfig.json
+
+# JavaScript, Expo and test output
+node_modules/
+lib/
+plugin/build/
+coverage/
+.expo/
+npm-debug.log
+yarn-debug.log
+yarn-error.log
+
+# Yarn
+.yarn/*
+!.yarn/patches
+!.yarn/releases
+!.yarn/sdks
+!.yarn/versions
+
+# Native builds and React Native Codegen
+build/
+.build/
+ios/generated
+android/generated
+
+# Android
+.classpath
+.cxx
+.gradle
+.project
+.settings
+local.properties
+android.iml
+*.keystore
+*.jks
+
+# Xcode
+*.pbxuser
+!default.pbxuser
+*.mode1v3
+!default.mode1v3
+*.mode2v3
+!default.mode2v3
+*.perspectivev3
+!default.perspectivev3
+xcuserdata
+*.xccheckout
+*.moved-aside
+DerivedData
+*.hmap
+*.ipa
+*.xcuserstate
+project.xcworkspace
+.xcode.env.local

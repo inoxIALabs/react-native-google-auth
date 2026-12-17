@@ -1,0 +1,41 @@
+name: Technical improvement
+description: Suggest changes to internals, tooling, performance or maintainability.
+labels: [technical]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What could be improved?
+      description: Describe the current limitation and how it affects development or users.
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Affected areas
+      multiple: true
+      options:
+        - Android
+        - iOS
+        - React Native
+        - TypeScript
+        - Expo
+        - Dependencies
+        - CI/CD
+        - Testing
+        - Performance
+        - Other
+  - type: textarea
+    id: approach
+    attributes:
+      label: Proposed approach
+  - type: textarea
+    id: benefits
+    attributes:
+      label: Expected benefits
+      description: How could we verify the improvement?
+  - type: textarea
+    id: references
+    attributes:
+      label: References
+      description: Link to documentation, release notes or a related issue.

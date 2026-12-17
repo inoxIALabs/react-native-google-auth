@@ -1,0 +1,58 @@
+name: Bug report
+description: Report unexpected behavior, a build failure or a regression.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This report is public. Remove credentials, tokens and personal data.
+        For suspected vulnerabilities, follow the [security policy](https://github.com/inoxialabs/react-native-google-auth/security/policy).
+  - type: textarea
+    id: behavior
+    attributes:
+      label: What happened?
+      description: Include the error code or message if you have one.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Describe the steps that led to the problem, even if it happens only occasionally.
+    validations:
+      required: true
+  - type: dropdown
+    id: platform
+    attributes:
+      label: Affected platforms
+      description: Select all that apply.
+      multiple: true
+      options:
+        - Android
+        - iOS
+        - Expo
+        - Other or unknown
+    validations:
+      required: true
+  - type: input
+    id: library-version
+    attributes:
+      label: Library version
+  - type: input
+    id: react-native-version
+    attributes:
+      label: React Native version
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect?
+  - type: textarea
+    id: context
+    attributes:
+      label: Additional context
+      description: Device, OS, iOS dependency manager, Expo SDK, redacted logs or screenshots.
+  - type: input
+    id: reproduction
+    attributes:
+      label: Link to a minimal reproduction
+      description: Share a project without credentials if one is available.

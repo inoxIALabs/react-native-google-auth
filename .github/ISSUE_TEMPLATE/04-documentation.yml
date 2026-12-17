@@ -1,0 +1,20 @@
+name: Documentation
+description: Flag unclear instructions, missing examples or outdated information.
+labels: [documentation]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What needs improvement?
+      description: Tell us what you were trying to do and where you got stuck.
+    validations:
+      required: true
+  - type: input
+    id: location
+    attributes:
+      label: Page or section
+      description: A link, file name or heading is enough.
+  - type: textarea
+    id: suggestion
+    attributes:
+      label: Suggested changes
