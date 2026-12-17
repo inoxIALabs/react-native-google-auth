@@ -1,0 +1,4 @@
+// The example can run without registering a Google OAuth client.
+GOOGLE_IOS_CLIENT_ID =
+GOOGLE_IOS_URL_SCHEME = googleauth.example.unconfigured
+#include? "OAuth.local.xcconfig"

@@ -1,0 +1,43 @@
+apply plugin: "com.android.library"
+apply plugin: "org.jetbrains.kotlin.android"
+apply plugin: "com.facebook.react"
+
+def getExtOrIntegerDefault(name) {
+  return rootProject.ext.has(name) ? rootProject.ext.get(name) : (project.properties["GoogleAuth_" + name]).toInteger()
+}
+
+android {
+  namespace = "com.googleauth"
+
+  compileSdkVersion getExtOrIntegerDefault("compileSdkVersion")
+
+  defaultConfig {
+    minSdkVersion getExtOrIntegerDefault("minSdkVersion")
+    targetSdkVersion getExtOrIntegerDefault("targetSdkVersion")
+  }
+
+  compileOptions {
+    sourceCompatibility JavaVersion.VERSION_17
+    targetCompatibility JavaVersion.VERSION_17
+  }
+}
+
+repositories {
+  mavenCentral()
+  google()
+}
+
+kotlin {
+  jvmToolchain(17)
+}
+
+dependencies {
+  implementation "com.facebook.react:react-android"
+  def credentialsVersion = "1.6.0"
+  implementation "androidx.credentials:credentials:$credentialsVersion"
+  implementation "androidx.credentials:credentials-play-services-auth:$credentialsVersion"
+  implementation "com.google.android.libraries.identity.googleid:googleid:1.2.1"
+  implementation "org.jetbrains.kotlinx:kotlinx-coroutines-android:1.10.2"
+
+  testImplementation "junit:junit:4.13.2"
+}

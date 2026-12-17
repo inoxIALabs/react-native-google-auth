@@ -1,0 +1,27 @@
+name: Setup
+description: Install the pinned Node.js and Yarn workspace dependencies
+
+runs:
+  using: composite
+  steps:
+    - name: Setup Node.js
+      uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
+      with:
+        node-version-file: .nvmrc
+
+    - name: Use the repository's Yarn binary
+      shell: bash
+      run: |
+        mkdir -p "$RUNNER_TEMP/yarn-bin"
+        ln -s "$GITHUB_WORKSPACE"/.yarn/releases/yarn-*.cjs "$RUNNER_TEMP/yarn-bin/yarn"
+        echo "$RUNNER_TEMP/yarn-bin" >> "$GITHUB_PATH"
+
+    - name: Cache Yarn archives
+      uses: actions/cache@caa296126883cff596d87d8935842f9db880ef25 # v5.1.0
+      with:
+        path: .yarn/cache
+        key: ${{ runner.os }}-yarn-archives-${{ hashFiles('yarn.lock', '.yarnrc.yml') }}
+
+    - name: Install dependencies
+      run: yarn install --immutable
+      shell: bash

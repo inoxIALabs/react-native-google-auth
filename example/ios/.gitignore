@@ -1,0 +1,17 @@
+
+# SPM – auto-generated at build time (do not commit)
+Package.resolved
+build/generated/
+build/xcframeworks/
+.build/
+
+# Keep only the example app's lockfile from Xcode's internal workspace.
+!GoogleAuthExample.xcodeproj/project.xcworkspace/
+GoogleAuthExample.xcodeproj/project.xcworkspace/*
+!GoogleAuthExample.xcodeproj/project.xcworkspace/xcshareddata/
+GoogleAuthExample.xcodeproj/project.xcworkspace/xcshareddata/*
+!GoogleAuthExample.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/
+GoogleAuthExample.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/*
+!GoogleAuthExample.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved
+
+OAuth.local.xcconfig
