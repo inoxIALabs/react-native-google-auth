@@ -1,10 +1,10 @@
-# Contributing to @inoxialabs/react-native-google-auth
+# Contributing to @inoxialabs/react-native-google-sign-in
 
 Welcome to InoxIA Labs. A clearer setup step, a reproducible bug report or a small test can help someone integrate Google Sign-In. You can contribute without a Google account or access to both mobile platforms.
 
 ## Getting started
 
-Read the [code of conduct](CODE_OF_CONDUCT.md) and [search existing issues](https://github.com/inoxialabs/react-native-google-auth/issues) for related work. Small fixes and documentation edits can go straight to a pull request. For a public API change or a new dependency, start a discussion in an issue so we can agree on the scope before you write code.
+Read the [code of conduct](CODE_OF_CONDUCT.md) and [search existing issues](https://github.com/inoxialabs/react-native-google-sign-in/issues) for related work. Small fixes and documentation edits can go straight to a pull request. For a public API change or a new dependency, start a discussion in an issue so we can agree on the scope before you write code.
 
 For suspected vulnerabilities, follow the [security policy](SECURITY.md). Keep sensitive details out of public reports.
 
@@ -12,12 +12,12 @@ For suspected vulnerabilities, follow the [security policy](SECURITY.md). Keep s
 
 | You want to… | Start here |
 | --- | --- |
-| Report unexpected behavior or a build failure | [Bug report](https://github.com/inoxialabs/react-native-google-auth/issues/new?template=01-bug-report.yml) |
-| Propose a new capability for consuming apps | [Feature request](https://github.com/inoxialabs/react-native-google-auth/issues/new?template=02-feature-request.yml) |
-| Improve native integration, tooling or performance | [Technical improvement](https://github.com/inoxialabs/react-native-google-auth/issues/new?template=03-technical-improvement.yml) |
-| Clarify a guide or suggest an example | [Documentation](https://github.com/inoxialabs/react-native-google-auth/issues/new?template=04-documentation.yml) |
+| Report unexpected behavior or a build failure | [Bug report](https://github.com/inoxialabs/react-native-google-sign-in/issues/new?template=01-bug-report.yml) |
+| Propose a new capability for consuming apps | [Feature request](https://github.com/inoxialabs/react-native-google-sign-in/issues/new?template=02-feature-request.yml) |
+| Improve native integration, tooling or performance | [Technical improvement](https://github.com/inoxialabs/react-native-google-sign-in/issues/new?template=03-technical-improvement.yml) |
+| Clarify a guide or suggest an example | [Documentation](https://github.com/inoxialabs/react-native-google-sign-in/issues/new?template=04-documentation.yml) |
 
-Use a [blank issue](https://github.com/inoxialabs/react-native-google-auth/issues/new) if none of these fit.
+Use a [blank issue](https://github.com/inoxialabs/react-native-google-sign-in/issues/new) if none of these fit.
 
 ### Reporting bugs
 
@@ -34,7 +34,7 @@ Describe the use case and what the current API makes difficult. A short example 
 | [src/](src/) | Public TypeScript API, TurboModule specification and unit tests |
 | [android/](android/) | Kotlin implementation using Credential Manager |
 | [ios/](ios/) | Swift implementation and Objective-C++ bridge |
-| [Package.swift](Package.swift) and [GoogleAuth.podspec](GoogleAuth.podspec) | SwiftPM and CocoaPods integration |
+| [Package.swift](Package.swift) and [RNGoogleSignIn.podspec](RNGoogleSignIn.podspec) | SwiftPM and CocoaPods integration |
 | [plugin/](plugin/) | Expo config plugin, compiled by the root package |
 | [example/](example/) | Yarn workspace that loads the local library |
 | [docs/](docs/) | Native installation and authentication guides |
@@ -82,7 +82,7 @@ git diff --check
 | --- | --- |
 | Authentication behavior | Add regression coverage in [src/__tests__/](src/__tests__/). Exercise the affected flow in the example when possible. |
 | Android or iOS | Build the affected platform and describe the device or simulator used. |
-| Android module | From `example/android`, run `./gradlew :inoxialabs_react-native-google-auth:testDebugUnitTest`. For sign-in, follow the [local signing instructions](example/README.md#test-real-sign-in). |
+| Android module | From `example/android`, run `./gradlew :inoxialabs_react-native-google-sign-in:testDebugUnitTest`. For sign-in, follow the [local signing instructions](example/README.md#test-real-sign-in). |
 | iOS dependencies | Run `node node_modules/react-native/cli.js spm update` from `example/`. Review the generated project changes and the app's `Package.resolved`. |
 | Expo plugin | Run `yarn build:plugin` and verify the iOS configuration with a sample client ID. |
 | Packaging or exports | Run `yarn prepare` and `npm pack --dry-run`. Check the entry points, type declarations and native files. |

@@ -1,6 +1,6 @@
-# React Native Google Auth
+# React Native Google Sign-In
 
-Add **Sign in with Google** to a React Native app on Android and iOS. When someone taps your button, `@inoxialabs/react-native-google-auth` opens the platform's sign-in flow and returns a Google ID token. Your app exchanges that token for a session with Firebase Authentication or your own backend.
+Add **Sign in with Google** to a React Native app on Android and iOS. When someone taps your button, `@inoxialabs/react-native-google-sign-in` opens the platform's sign-in flow and returns a Google ID token. Your app exchanges that token for a session with Firebase Authentication or your own backend.
 
 Android uses [Credential Manager](https://developer.android.com/identity/sign-in/credential-manager-siwg-implementation). iOS uses [GoogleSignIn](https://developers.google.com/identity/sign-in/ios/start-integrating) through Swift Package Manager. Both platforms expose the same two TypeScript methods, `signIn` and `signOut`.
 
@@ -13,7 +13,7 @@ Android uses [Credential Manager](https://developer.android.com/identity/sign-in
 Use **React Native 0.88 or later** with the New Architecture. From your app's root directory, install the package from npm.
 
 ```sh
-npm install @inoxialabs/react-native-google-auth
+npm install @inoxialabs/react-native-google-sign-in
 ```
 
 The example uses React Native 0.89.0.
@@ -33,7 +33,7 @@ Open [Google Auth Platform](https://console.cloud.google.com/auth/clients) in th
 
 | OAuth client type | What to register | Where you use it |
 | --- | --- | --- |
-| **Web application** | A client for the service that accepts your ID tokens | Pass this client ID to `GoogleAuth.signIn()` on **both** platforms. |
+| **Web application** | A client for the service that accepts your ID tokens | Pass this client ID to `GoogleSignIn.signIn()` on **both** platforms. |
 | **Android** | The installed app's application ID and signing certificate SHA-1 | Google matches these to your Android build automatically. |
 | **iOS** | The app's bundle ID | Set the iOS client ID and its reversed URL scheme in the app. |
 
@@ -90,23 +90,23 @@ If you bundle `GoogleService-Info.plist` with a matching `BUNDLE_ID` and a valid
 
 #### Return control to the app
 
-Import `GoogleAuth` in your Swift delegate. On the main thread, give `GoogleAuthHandleURL` the first chance to handle each URL. Forward the remaining URLs to your existing link handler.
+Import `RNGoogleSignIn` in your Swift delegate. On the main thread, give `RNGoogleSignInHandleURL` the first chance to handle each URL. Forward the remaining URLs to your existing link handler.
 
 ```swift
-import GoogleAuth
+import RNGoogleSignIn
 import React
 import UIKit
 
 // Inside your existing SceneDelegate
 func scene(_ scene: UIScene, openURLContexts contexts: Set<UIOpenURLContext>) {
-  let remaining = contexts.filter { !GoogleAuthHandleURL($0.url) }
+  let remaining = contexts.filter { !RNGoogleSignInHandleURL($0.url) }
   if !remaining.isEmpty {
     RCTLinkingManager.scene(scene, openURLContexts: remaining)
   }
 }
 ```
 
-Also handle `connectionOptions.urlContexts` when the scene is created. The [example SceneDelegate](example/ios/GoogleAuthExample/AppDelegate.swift) shows both entry points. For apps using only an app delegate, call `GoogleAuthHandleURL(url)` in `application(_:open:options:)` and return `true` when it handles the URL.
+Also handle `connectionOptions.urlContexts` when the scene is created. The [example SceneDelegate](example/ios/GoogleSignInExample/AppDelegate.swift) shows both entry points. For apps using only an app delegate, call `RNGoogleSignInHandleURL(url)` in `application(_:open:options:)` and return `true` when it handles the URL.
 
 ### Expo
 
@@ -121,7 +121,7 @@ Pass the **web client ID** as `webClientId` and your session exchange function a
 ```tsx
 import { useState } from 'react';
 import { Button, Text, View } from 'react-native';
-import { GoogleAuth } from '@inoxialabs/react-native-google-auth';
+import { GoogleSignIn } from '@inoxialabs/react-native-google-sign-in';
 
 type Props = {
   webClientId: string;
@@ -136,7 +136,7 @@ export function GoogleSignInButton({ webClientId, onToken }: Props) {
     setBusy(true);
     setError('');
     try {
-      const idToken = await GoogleAuth.signIn(webClientId);
+      const idToken = await GoogleSignIn.signIn(webClientId);
       if (idToken !== null) {
         await onToken(idToken);
       }
@@ -181,18 +181,18 @@ For example, render the button with `webClientId` from your app configuration.
 <GoogleSignInButton webClientId={webClientId} onToken={signInToFirebase} />
 ```
 
-**On logout**, end your app's session and call `await GoogleAuth.signOut()` to clear provider state. Keep app logout independent of provider cleanup errors. Your backend or Firebase manages session restoration and renewal. See [session handling](docs/authentication-guide.md) for failed exchanges and overlapping requests.
+**On logout**, end your app's session and call `await GoogleSignIn.signOut()` to clear provider state. Keep app logout independent of provider cleanup errors. Your backend or Firebase manages session restoration and renewal. See [session handling](docs/authentication-guide.md) for failed exchanges and overlapping requests.
 
 ## API reference
 
 | Method | Result |
 | --- | --- |
-| `GoogleAuth.signIn(webClientId: string)` | `Promise<string \| null>` resolves with a Google ID token on success or `null` on user cancellation. |
-| `GoogleAuth.signOut()` | `Promise<void>` clears provider state, including after a process restart. Existing OAuth grants remain in place. |
+| `GoogleSignIn.signIn(webClientId: string)` | `Promise<string \| null>` resolves with a Google ID token on success or `null` on user cancellation. |
+| `GoogleSignIn.signOut()` | `Promise<void>` clears provider state, including after a process restart. Existing OAuth grants remain in place. |
 
 Call `signIn` from an explicit user action. There is no separate initialization step. Use the rejected error's `code` to decide how to handle a failure.
 
-TypeScript consumers can import `GoogleAuthErrorCode` with `import type` for the [documented error codes](docs/authentication-guide.md#outcomes). Check the caught value before reading its `code`.
+TypeScript consumers can import `GoogleSignInErrorCode` with `import type` for the [documented error codes](docs/authentication-guide.md#outcomes). Check the caught value before reading its `code`.
 
 ## Test your integration
 
@@ -206,7 +206,7 @@ The [standalone example](example/README.md#test-real-sign-in) stops at **Receive
 
 | Symptom or error code | What to check |
 | --- | --- |
-| `GoogleAuth` native module missing | Check `npx react-native config`, sync native dependencies and rebuild. In Expo, use a development build. |
+| `RNGoogleSignIn` native module missing | Check `npx react-native config`, sync native dependencies and rebuild. In Expo, use a development build. |
 | `INVALID_CONFIG` | Pass the web client ID to JavaScript. On iOS, verify the iOS client ID and reversed scheme in the installed app. |
 | Google opens but the app never finishes sign-in | Check the iOS URL scheme and both callback entry points in the scene delegate. |
 | Android works in Debug but fails after distribution | Compare the installed build's application ID and signing SHA-1 with the Android OAuth client. |
@@ -216,13 +216,13 @@ The [standalone example](example/README.md#test-real-sign-in) stops at **Receive
 | `INVALID_CREDENTIAL` or `SIGN_IN_ERROR` | Check client configuration and allow a user-initiated retry. |
 | `SIGN_OUT_ERROR` | Handle provider cleanup separately so the user can still leave the app session. |
 
-Still stuck? [Report a bug](https://github.com/inoxialabs/react-native-google-auth/issues/new?template=01-bug-report.yml) with the affected platform and steps to reproduce. Share version details if available. Remove tokens, callback URLs and personal data from logs.
+Still stuck? [Report a bug](https://github.com/inoxialabs/react-native-google-sign-in/issues/new?template=01-bug-report.yml) with the affected platform and steps to reproduce. Share version details if available. Remove tokens, callback URLs and personal data from logs.
 
-For feature requests, technical improvements or documentation feedback, [choose an issue form](https://github.com/inoxialabs/react-native-google-auth/issues/new/choose). Report suspected vulnerabilities privately using the [security policy](SECURITY.md).
+For feature requests, technical improvements or documentation feedback, [choose an issue form](https://github.com/inoxialabs/react-native-google-sign-in/issues/new/choose). Report suspected vulnerabilities privately using the [security policy](SECURITY.md).
 
 ## Acknowledgments
 
-React Native Google Auth is an independent project by [InoxIA Labs](https://github.com/inoxialabs) designed to simplify Google Sign-In for apps built on React Native's New Architecture. [@JaMinsane](https://github.com/JaMinsane) is the project's lead maintainer.
+React Native Google Sign-In is an independent project by [InoxIA Labs](https://github.com/inoxialabs) designed to simplify Google Sign-In for apps built on React Native's New Architecture. [@JaMinsane](https://github.com/JaMinsane) is the project's lead maintainer.
 
 We thank [Ahmed Sbai](https://github.com/sbaiahmed1) for the [original implementation](https://github.com/sbaiahmed1/react-native-google-auth) on which this library is based.
 

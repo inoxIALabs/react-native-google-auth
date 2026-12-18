@@ -1,4 +1,4 @@
-import GoogleAuth
+import RNGoogleSignIn
 import React
 import React_RCTAppDelegate
 import ReactAppDependencyProvider
@@ -19,7 +19,7 @@ class SceneDelegate: RCTDefaultReactNativeFactoryDelegate, UIWindowSceneDelegate
     guard let windowScene = scene as? UIWindowScene else { return }
 
     let urls = connectionOptions.urlContexts
-    let remaining = urls.filter { !GoogleAuthHandleURL($0.url) }
+    let remaining = urls.filter { !RNGoogleSignInHandleURL($0.url) }
     let consumedGoogleURL = remaining.count != urls.count
 
     dependencyProvider = RCTAppDependencyProvider()
@@ -28,7 +28,7 @@ class SceneDelegate: RCTDefaultReactNativeFactoryDelegate, UIWindowSceneDelegate
     window = UIWindow(windowScene: windowScene)
 
     factory.startReactNative(
-      withModuleName: "GoogleAuthExample",
+      withModuleName: "GoogleSignInExample",
       in: window,
       connectionOptions: consumedGoogleURL ? nil : connectionOptions
     )
@@ -44,7 +44,7 @@ class SceneDelegate: RCTDefaultReactNativeFactoryDelegate, UIWindowSceneDelegate
   }
 
   func scene(_ scene: UIScene, openURLContexts contexts: Set<UIOpenURLContext>) {
-    let otherContexts = contexts.filter { !GoogleAuthHandleURL($0.url) }
+    let otherContexts = contexts.filter { !RNGoogleSignInHandleURL($0.url) }
     if !otherContexts.isEmpty {
       RCTLinkingManager.scene(scene, openURLContexts: otherContexts)
     }

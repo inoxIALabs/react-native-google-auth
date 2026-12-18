@@ -1,5 +1,5 @@
 {
-  "name": "@inoxialabs/react-native-google-auth",
+  "name": "@inoxialabs/react-native-google-sign-in",
   "version": "1.0.0",
   "description": "Google sign-in for React Native using Android Credential Manager and GoogleSignIn-iOS via Swift Package Manager.",
   "main": "./lib/module/index.js",
@@ -36,7 +36,7 @@
     "!android/src/test"
   ],
   "scripts": {
-    "example": "yarn workspace react-native-google-auth-example",
+    "example": "yarn workspace react-native-google-sign-in-example",
     "test": "jest",
     "typecheck": "tsc",
     "lint": "eslint \"**/*.{js,ts,tsx}\"",
@@ -56,7 +56,7 @@
   ],
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/inoxialabs/react-native-google-auth.git"
+    "url": "git+https://github.com/inoxialabs/react-native-google-sign-in.git"
   },
   "author": "InoxIA Labs",
   "contributors": [
@@ -64,9 +64,9 @@
   ],
   "license": "MIT",
   "bugs": {
-    "url": "https://github.com/inoxialabs/react-native-google-auth/issues"
+    "url": "https://github.com/inoxialabs/react-native-google-sign-in/issues"
   },
-  "homepage": "https://github.com/inoxialabs/react-native-google-auth#readme",
+  "homepage": "https://github.com/inoxialabs/react-native-google-sign-in#readme",
   "publishConfig": {
     "registry": "https://registry.npmjs.org/",
     "access": "public"
@@ -151,22 +151,22 @@
     ]
   },
   "codegenConfig": {
-    "name": "GoogleAuthSpec",
+    "name": "RNGoogleSignInSpec",
     "type": "modules",
     "jsSrcsDir": "src",
     "android": {
-      "javaPackageName": "com.googleauth"
+      "javaPackageName": "com.inoxialabs.googlesignin"
     },
     "ios": {
       "modules": {
-        "GoogleAuth": {
-          "className": "GoogleAuthModule"
+        "RNGoogleSignIn": {
+          "className": "RNGoogleSignInModule"
         }
       }
     }
   },
   "swiftpmConfig": {
-    "name": "GoogleAuth"
+    "name": "RNGoogleSignIn"
   },
   "engines": {
     "node": "^22.13.0 || ^24.3.0 || >=26.0.0"

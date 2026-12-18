@@ -2,13 +2,13 @@ import Foundation
 internal import GoogleSignIn
 import UIKit
 
-public typealias GoogleAuthResolve = @Sendable (Any?) -> Void
-public typealias GoogleAuthReject = @Sendable (String?, String?, Error?) -> Void
+public typealias RNGoogleSignInResolve = @Sendable (Any?) -> Void
+public typealias RNGoogleSignInReject = @Sendable (String?, String?, Error?) -> Void
 
 @MainActor
-@objc(GoogleAuthSignIn)
-public final class GoogleAuthSignIn: NSObject {
-    @objc public static let shared = GoogleAuthSignIn()
+@objc(RNGoogleSignInProvider)
+public final class RNGoogleSignInProvider: NSObject {
+    @objc public static let shared = RNGoogleSignInProvider()
 
     private var presenting = false
 
@@ -55,7 +55,7 @@ public final class GoogleAuthSignIn: NSObject {
     }
 
     @objc(signInWithWebClientID:resolve:reject:)
-    public func signIn(_ webClientID: String, resolve: @escaping GoogleAuthResolve, reject: @escaping GoogleAuthReject) {
+    public func signIn(_ webClientID: String, resolve: @escaping RNGoogleSignInResolve, reject: @escaping RNGoogleSignInReject) {
         guard !presenting else {
             reject("IN_PROGRESS", "A Google sign-in is in progress.", nil)
             return
@@ -97,7 +97,7 @@ public final class GoogleAuthSignIn: NSObject {
     }
 
     @objc(signOut:reject:)
-    public func signOut(_ resolve: GoogleAuthResolve, reject: GoogleAuthReject) {
+    public func signOut(_ resolve: RNGoogleSignInResolve, reject: RNGoogleSignInReject) {
         guard !presenting else {
             reject("IN_PROGRESS", "A Google sign-in is in progress.", nil)
             return

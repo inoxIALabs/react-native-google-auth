@@ -1,11 +1,11 @@
-#import "GoogleAuthModule.h"
+#import "RNGoogleSignInModule.h"
 
-#import "GoogleAuthInterop.h"
+#import "RNGoogleSignInInterop.h"
 
-@implementation GoogleAuthModule
+@implementation RNGoogleSignInModule
 
 + (NSString *)moduleName {
-  return @"GoogleAuth";
+  return @"RNGoogleSignIn";
 }
 
 + (BOOL)requiresMainQueueSetup {
@@ -14,17 +14,17 @@
 
 - (std::shared_ptr<facebook::react::TurboModule>)getTurboModule:
     (const facebook::react::ObjCTurboModule::InitParams &)params {
-  return std::make_shared<facebook::react::NativeGoogleAuthSpecJSI>(params);
+  return std::make_shared<facebook::react::NativeGoogleSignInSpecJSI>(params);
 }
 
 - (void)signIn:(NSString *)webClientId
        resolve:(RCTPromiseResolveBlock)resolve
         reject:(RCTPromiseRejectBlock)reject {
-  GoogleAuthSignInUser(webClientId, resolve, reject);
+  RNGoogleSignInSignInUser(webClientId, resolve, reject);
 }
 
 - (void)signOut:(RCTPromiseResolveBlock)resolve reject:(RCTPromiseRejectBlock)reject {
-  GoogleAuthSignOut(resolve, reject);
+  RNGoogleSignInSignOut(resolve, reject);
 }
 
 @end

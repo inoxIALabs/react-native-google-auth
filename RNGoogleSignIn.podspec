@@ -3,7 +3,7 @@ require "json"
 package = JSON.parse(File.read(File.join(__dir__, "package.json")))
 
 Pod::Spec.new do |s|
-  s.name         = "GoogleAuth"
+  s.name         = "RNGoogleSignIn"
   s.version      = package["version"]
   s.summary      = package["description"]
   s.homepage     = package["homepage"]
@@ -14,7 +14,7 @@ Pod::Spec.new do |s|
   s.source       = { :git => package["repository"]["url"].delete_prefix("git+"), :tag => "v#{s.version}" }
 
   s.source_files = "ios/**/*.{h,m,mm,swift}"
-  s.public_header_files = "ios/Native/include/*.h"
+  s.public_header_files = "ios/Native/include/RNGoogleSignIn/*.h"
   s.private_header_files = "ios/Native/*.h"
   s.swift_version = "6.0"
 

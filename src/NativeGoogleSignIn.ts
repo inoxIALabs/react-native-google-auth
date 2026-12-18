@@ -6,4 +6,4 @@ export interface Spec extends TurboModule {
   signOut(): Promise<void>;
 }
 
-export default TurboModuleRegistry.getEnforcing<Spec>('GoogleAuth');
+export default TurboModuleRegistry.getEnforcing<Spec>('RNGoogleSignIn');

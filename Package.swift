@@ -3,25 +3,25 @@
 import PackageDescription
 
 let package = Package(
-    name: "GoogleAuth",
+    name: "RNGoogleSignIn",
     platforms: [.iOS(.v16)],
-    products: [.library(name: "GoogleAuth", targets: ["GoogleAuth"])],
+    products: [.library(name: "RNGoogleSignIn", targets: ["RNGoogleSignIn"])],
     dependencies: [
-        // React Native resolves these paths from ios/build/generated/autolinking/libs/GoogleAuth.
+        // React Native resolves these paths from ios/build/generated/autolinking/libs/RNGoogleSignIn.
         .package(name: "ReactNative", path: "../../../../xcframeworks"),
         .package(name: "React-GeneratedCode", path: "../../../ios"),
         .package(url: "https://github.com/google/GoogleSignIn-iOS.git", from: "10.1.0"),
     ],
     targets: [
         .target(
-            name: "GoogleAuthSwift",
+            name: "RNGoogleSignInSwift",
             dependencies: [.product(name: "GoogleSignIn", package: "GoogleSignIn-iOS")],
             path: "ios/Swift"
         ),
         .target(
-            name: "GoogleAuth",
+            name: "RNGoogleSignIn",
             dependencies: [
-                "GoogleAuthSwift",
+                "RNGoogleSignInSwift",
                 .product(name: "ReactHeaders", package: "ReactNative"),
                 .product(name: "ReactNativeHeaders", package: "ReactNative"),
                 .product(name: "ReactNativeDependenciesHeaders", package: "ReactNative"),

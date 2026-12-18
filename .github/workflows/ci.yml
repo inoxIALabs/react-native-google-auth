@@ -57,11 +57,11 @@ jobs:
           yarn clean
           npm pack --pack-destination "$RUNNER_TEMP"
           tar -tzf "$RUNNER_TEMP/yarn.tgz" | sort > "$RUNNER_TEMP/yarn-files"
-          tar -tzf "$RUNNER_TEMP"/inoxialabs-react-native-google-auth-*.tgz | sort > "$RUNNER_TEMP/npm-files"
+          tar -tzf "$RUNNER_TEMP"/inoxialabs-react-native-google-sign-in-*.tgz | sort > "$RUNNER_TEMP/npm-files"
           diff -u "$RUNNER_TEMP/npm-files" "$RUNNER_TEMP/yarn-files"
           grep -Fx 'package/lib/module/index.js' "$RUNNER_TEMP/npm-files"
           grep -Fx 'package/lib/typescript/src/index.d.ts' "$RUNNER_TEMP/npm-files"
-          grep -Fx 'package/plugin/build/withGoogleAuth.js' "$RUNNER_TEMP/npm-files"
+          grep -Fx 'package/plugin/build/withGoogleSignIn.js' "$RUNNER_TEMP/npm-files"
 
   build-android:
     runs-on: ubuntu-latest
@@ -85,7 +85,7 @@ jobs:
 
       - name: Run Android library unit tests
         working-directory: example/android
-        run: ./gradlew :inoxialabs_react-native-google-auth:testDebugUnitTest --no-daemon --console=plain
+        run: ./gradlew :inoxialabs_react-native-google-sign-in:testDebugUnitTest --no-daemon --console=plain
 
       - name: Build example for Android
         env:
@@ -106,19 +106,19 @@ jobs:
         working-directory: example
         run: |
           node node_modules/react-native/cli.js spm update
-          test -f ios/build/generated/ios/ReactAppHeaders/GoogleAuthSpec/GoogleAuthSpec.h
-          grep -Fq '@"GoogleAuth": @"GoogleAuthModule"' ios/build/generated/ios/ReactCodegen/RCTModuleProviders.mm
+          test -f ios/build/generated/ios/ReactAppHeaders/RNGoogleSignInSpec/RNGoogleSignInSpec.h
+          grep -Fq '@"RNGoogleSignIn": @"RNGoogleSignInModule"' ios/build/generated/ios/ReactCodegen/RCTModuleProviders.mm
           git diff --exit-code -- ios
 
       - name: Build Debug and Release for the iOS simulator
         working-directory: example/ios
         run: |
           for configuration in Debug Release; do
-            xcodebuild -project GoogleAuthExample.xcodeproj \
-              -scheme GoogleAuthExample \
+            xcodebuild -project GoogleSignInExample.xcodeproj \
+              -scheme GoogleSignInExample \
               -configuration "$configuration" \
               -destination 'generic/platform=iOS Simulator' \
               -onlyUsePackageVersionsFromResolvedFile \
               CODE_SIGNING_ALLOWED=NO build
           done
-          git diff --exit-code -- GoogleAuthExample.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved
+          git diff --exit-code -- GoogleSignInExample.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved

@@ -3,10 +3,10 @@
 Use React Native 0.88 or later with the New Architecture. From your app's root directory, install the package from npm.
 
 ```sh
-npm install @inoxialabs/react-native-google-auth
+npm install @inoxialabs/react-native-google-sign-in
 ```
 
-Check `npx react-native config` for the library on both platforms. Remove competing wrappers that register GoogleAuth or link GoogleSignIn. The [example](../example/README.md) resolves the library directly from this repository.
+Check `npx react-native config` for the library on both platforms. Remove competing wrappers that register Google sign-in modules or link GoogleSignIn. The [example](../example/README.md) resolves the library directly from this repository.
 
 ## Android
 
@@ -46,4 +46,4 @@ Enable dynamic frameworks in the host Podfile and run the application's Pod inst
 
 Register the bundle ID using [Google's iOS setup guide](https://developers.google.com/identity/sign-in/ios/start-integrating). Supply `GIDClientID` in the app's Info.plist or bundle a GoogleService-Info.plist with matching `CLIENT_ID` and `BUNDLE_ID`. Register the reversed iOS client ID in `CFBundleURLTypes`. Pass the separate **web** client ID to `signIn`.
 
-Import `GoogleAuth` in Swift. CocoaPods consumers can also import `<GoogleAuth/GoogleAuthURL.h>` in a bridging header. On the main thread, pass incoming URLs to `GoogleAuthHandleURL(url)` at scene creation and in `scene(_:openURLContexts:)`. A true result identifies a Google callback. Forward unrelated links and activities to React Native. See the [example SceneDelegate](../example/ios/GoogleAuthExample/AppDelegate.swift).
+Import `RNGoogleSignIn` in Swift. Objective-C and bridging header consumers can import `<RNGoogleSignIn/RNGoogleSignInURL.h>`. On the main thread, pass incoming URLs to `RNGoogleSignInHandleURL(url)` at scene creation and in `scene(_:openURLContexts:)`. A true result identifies a Google callback. Forward unrelated links and activities to React Native. See the [example SceneDelegate](../example/ios/GoogleSignInExample/AppDelegate.swift).

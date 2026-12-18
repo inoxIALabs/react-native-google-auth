@@ -1,4 +1,4 @@
-# GoogleAuthExample
+# GoogleSignInExample
 
 This React Native 0.89 app loads the library from the repository root. The iOS example uses SwiftPM, Hermes and the new architecture. You can run it without CocoaPods, Firebase or a Google account.
 
@@ -12,7 +12,7 @@ node .yarn/releases/yarn-4.19.0.cjs install --immutable
 cd example
 ```
 
-For iOS, use Xcode 27 with an installed simulator runtime. Generate the local Swift packages and Codegen artifacts before opening `ios/GoogleAuthExample.xcodeproj`.
+For iOS, use Xcode 27 with an installed simulator runtime. Generate the local Swift packages and Codegen artifacts before opening `ios/GoogleSignInExample.xcodeproj`.
 
 ```sh
 node node_modules/react-native/cli.js spm update
@@ -21,7 +21,7 @@ node node_modules/react-native/cli.js spm update
 Start Metro with `node node_modules/react-native/cli.js start`. In a second terminal in `example`, run the command for your platform.
 
 ```sh
-node node_modules/react-native/cli.js run-ios --scheme GoogleAuthExample --mode Debug
+node node_modules/react-native/cli.js run-ios --scheme GoogleSignInExample --mode Debug
 node node_modules/react-native/cli.js run-android
 ```
 
@@ -39,8 +39,8 @@ To verify both simulator configurations, run this from `example/ios`.
 
 ```sh
 for configuration in Debug Release; do
-  xcodebuild -project GoogleAuthExample.xcodeproj \
-    -scheme GoogleAuthExample -configuration "$configuration" \
+  xcodebuild -project GoogleSignInExample.xcodeproj \
+    -scheme GoogleSignInExample -configuration "$configuration" \
     -destination 'generic/platform=iOS Simulator' build || break
 done
 ```
@@ -49,9 +49,9 @@ done
 
 Create the clients in one Google Cloud development project. See [native installation](../docs/installation-guide.md) for platform details.
 
-**Android** — After building Debug, run `./gradlew :app:signingReport` from `example/android`. Register `googleauth.example` with the **SHA1** shown for the app's `debug` variant. Register each developer's fingerprint separately and keep the keystores local.
+**Android** — After building Debug, run `./gradlew :app:signingReport` from `example/android`. Register `googlesignin.example` with the **SHA1** shown for the app's `debug` variant. Register each developer's fingerprint separately and keep the keystores local.
 
-**iOS** — Register the bundle ID `googleauth.example`. From `example`, run `cp ios/OAuth.local.xcconfig.example ios/OAuth.local.xcconfig`. Replace both placeholders with the iOS client ID and its reversed URL scheme. Rebuild the app. The local file is ignored by Git.
+**iOS** — Register the bundle ID `googlesignin.example`. From `example`, run `cp ios/OAuth.local.xcconfig.example ios/OAuth.local.xcconfig`. Replace both placeholders with the iOS client ID and its reversed URL scheme. Rebuild the app. The local file is ignored by Git.
 
 **Both platforms** — Enter the project's web client ID on the example screen. No client secret is required.
 

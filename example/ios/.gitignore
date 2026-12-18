@@ -6,12 +6,12 @@ build/xcframeworks/
 .build/
 
 # Keep only the example app's lockfile from Xcode's internal workspace.
-!GoogleAuthExample.xcodeproj/project.xcworkspace/
-GoogleAuthExample.xcodeproj/project.xcworkspace/*
-!GoogleAuthExample.xcodeproj/project.xcworkspace/xcshareddata/
-GoogleAuthExample.xcodeproj/project.xcworkspace/xcshareddata/*
-!GoogleAuthExample.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/
-GoogleAuthExample.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/*
-!GoogleAuthExample.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved
+!GoogleSignInExample.xcodeproj/project.xcworkspace/
+GoogleSignInExample.xcodeproj/project.xcworkspace/*
+!GoogleSignInExample.xcodeproj/project.xcworkspace/xcshareddata/
+GoogleSignInExample.xcodeproj/project.xcworkspace/xcshareddata/*
+!GoogleSignInExample.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/
+GoogleSignInExample.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/*
+!GoogleSignInExample.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved
 
 OAuth.local.xcconfig
