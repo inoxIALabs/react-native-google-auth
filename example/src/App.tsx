@@ -13,7 +13,7 @@ import {
   useColorScheme,
   View,
 } from 'react-native';
-import { GoogleAuth } from '@inoxialabs/react-native-google-auth';
+import { GoogleSignIn } from '@inoxialabs/react-native-google-sign-in';
 
 const messages = {
   ready: 'Ready',
@@ -24,7 +24,7 @@ const messages = {
   cancelled: 'Sign-in cancelled',
   invalid:
     'Check the web client ID and native OAuth settings in the example README.',
-  failed: 'Google authentication failed. Please try again.',
+  failed: 'Google sign-in failed. Please try again.',
 };
 
 export default function App() {
@@ -41,10 +41,10 @@ export default function App() {
     setStatus(action === 'signOut' ? 'signingOut' : 'signingIn');
     try {
       if (action === 'signOut') {
-        await GoogleAuth.signOut();
+        await GoogleSignIn.signOut();
         setStatus('signedOut');
       } else {
-        const token = await GoogleAuth.signIn(client.trim());
+        const token = await GoogleSignIn.signIn(client.trim());
         setStatus(token === null ? 'cancelled' : 'received');
       }
     } catch (error) {
@@ -72,7 +72,7 @@ export default function App() {
       <View style={styles.panel}>
         <Text style={styles.eyebrow}>REACT NATIVE EXAMPLE</Text>
         <Text accessibilityRole="header" style={styles.title}>
-          Google Auth
+          Google Sign-In
         </Text>
 
         <View style={styles.card}>

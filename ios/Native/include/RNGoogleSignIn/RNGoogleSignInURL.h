@@ -2,4 +2,4 @@
 
 // Call on the main thread. An OAuth callback belongs to Google even if the
 // original request no longer exists after a cold start.
-FOUNDATION_EXPORT BOOL GoogleAuthHandleURL(NSURL * _Nonnull url);
+FOUNDATION_EXPORT BOOL RNGoogleSignInHandleURL(NSURL * _Nonnull url);

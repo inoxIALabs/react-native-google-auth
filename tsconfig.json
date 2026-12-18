@@ -2,7 +2,7 @@
   "compilerOptions": {
     "rootDir": ".",
     "paths": {
-      "@inoxialabs/react-native-google-auth": ["./src/index"]
+      "@inoxialabs/react-native-google-sign-in": ["./src/index"]
     },
     "allowUnreachableCode": false,
     "allowUnusedLabels": false,

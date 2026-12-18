@@ -11,10 +11,10 @@ type Options = { iosClientId: string };
 
 // The host owns Firebase configuration. Credential Manager only needs the
 // web client ID supplied to signIn, so the Android project needs no edits.
-const withGoogleAuth: ConfigPlugin<Options> = (config, options) => {
+const withGoogleSignIn: ConfigPlugin<Options> = (config, options) => {
   const id = options?.iosClientId;
   if (!id || !/^\d+-[a-z0-9_-]+\.apps\.googleusercontent\.com$/i.test(id)) {
-    throw new Error('GoogleAuth requires a valid iosClientId.');
+    throw new Error('GoogleSignIn requires a valid iosClientId.');
   }
   const scheme = id.split('.').reverse().join('.');
   return withInfoPlist(config, (ios) => {
@@ -26,4 +26,4 @@ const withGoogleAuth: ConfigPlugin<Options> = (config, options) => {
   });
 };
 
-export default createRunOncePlugin(withGoogleAuth, pkg.name, pkg.version);
+export default createRunOncePlugin(withGoogleSignIn, pkg.name, pkg.version);

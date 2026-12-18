@@ -1,4 +1,4 @@
-package com.googleauth
+package com.inoxialabs.googlesignin
 
 import androidx.credentials.ClearCredentialStateRequest
 import androidx.credentials.CredentialManager
@@ -23,10 +23,10 @@ import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.launch
 
-@ReactModule(name = GoogleAuthModule.NAME)
-class GoogleAuthModule(context: ReactApplicationContext) : NativeGoogleAuthSpec(context) {
+@ReactModule(name = RNGoogleSignInModule.NAME)
+class RNGoogleSignInModule(context: ReactApplicationContext) : NativeGoogleSignInSpec(context) {
   companion object {
-    const val NAME = "GoogleAuth"
+    const val NAME = "RNGoogleSignIn"
   }
 
   private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
@@ -44,9 +44,9 @@ class GoogleAuthModule(context: ReactApplicationContext) : NativeGoogleAuthSpec(
     runRequest(promise, "SIGN_IN_ERROR") {
       val activity = reactApplicationContext.currentActivity
       if (activity == null || activity.isFinishing || activity.isDestroyed) {
-        throw AuthFailure("NO_PRESENTER")
+        throw SignInFailure("NO_PRESENTER")
       }
-      if (webClientId.isBlank()) throw AuthFailure("INVALID_CONFIG")
+      if (webClientId.isBlank()) throw SignInFailure("INVALID_CONFIG")
 
       // An explicit button press must launch only one account chooser.
       val option = GetSignInWithGoogleOption.Builder(webClientId).build()
@@ -54,11 +54,11 @@ class GoogleAuthModule(context: ReactApplicationContext) : NativeGoogleAuthSpec(
       val credential = manager.getCredential(context = activity, request = request).credential
       if (credential !is CustomCredential ||
           credential.type != GoogleIdTokenCredential.TYPE_GOOGLE_ID_TOKEN_CREDENTIAL) {
-        throw AuthFailure("INVALID_CREDENTIAL")
+        throw SignInFailure("INVALID_CREDENTIAL")
       }
 
       GoogleIdTokenCredential.createFrom(credential.data).idToken
-        .takeIf { it.isNotBlank() } ?: throw AuthFailure("INVALID_CREDENTIAL")
+        .takeIf { it.isNotBlank() } ?: throw SignInFailure("INVALID_CREDENTIAL")
     }
   }
 
@@ -73,7 +73,7 @@ class GoogleAuthModule(context: ReactApplicationContext) : NativeGoogleAuthSpec(
   private fun runRequest(promise: Promise, fallback: String, action: suspend () -> String?) {
     scope.launch {
       if (busy) {
-        promise.reject("IN_PROGRESS", "A Google authentication operation is in progress.")
+        promise.reject("IN_PROGRESS", "A Google sign-in operation is in progress.")
         return@launch
       }
       busy = true
@@ -84,7 +84,7 @@ class GoogleAuthModule(context: ReactApplicationContext) : NativeGoogleAuthSpec(
         throw error
       } catch (error: Exception) {
         val code = googleFailureCode(error, fallback)
-        if (code == null) promise.resolve(null) else promise.reject(code, "Google authentication failed.")
+        if (code == null) promise.resolve(null) else promise.reject(code, "Google sign-in failed.")
       } finally {
         busy = false
       }
@@ -92,10 +92,10 @@ class GoogleAuthModule(context: ReactApplicationContext) : NativeGoogleAuthSpec(
   }
 }
 
-private class AuthFailure(val code: String) : Exception()
+private class SignInFailure(val code: String) : Exception()
 
 internal fun googleFailureCode(error: Exception, fallback: String): String? = when (error) {
-  is AuthFailure -> error.code
+  is SignInFailure -> error.code
   is GetCredentialCancellationException -> null
   is NoCredentialException -> "NO_CREDENTIAL"
   is GetCredentialProviderConfigurationException,

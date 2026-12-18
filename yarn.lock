@@ -3228,9 +3228,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@inoxialabs/react-native-google-auth@workspace:.":
+"@inoxialabs/react-native-google-sign-in@workspace:.":
   version: 0.0.0-use.local
-  resolution: "@inoxialabs/react-native-google-auth@workspace:."
+  resolution: "@inoxialabs/react-native-google-sign-in@workspace:."
   dependencies:
     "@babel/core": "npm:^7.25.2"
     "@commitlint/config-conventional": "npm:^19.6.0"
@@ -13393,9 +13393,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"react-native-google-auth-example@workspace:example":
+"react-native-google-sign-in-example@workspace:example":
   version: 0.0.0-use.local
-  resolution: "react-native-google-auth-example@workspace:example"
+  resolution: "react-native-google-sign-in-example@workspace:example"
   dependencies:
     "@babel/core": "npm:^7.25.2"
     "@babel/runtime": "npm:^7.25.0"

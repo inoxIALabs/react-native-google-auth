@@ -1,4 +1,4 @@
-package com.googleauth
+package com.inoxialabs.googlesignin
 
 import com.facebook.react.BaseReactPackage
 import com.facebook.react.bridge.NativeModule
@@ -7,10 +7,10 @@ import com.facebook.react.module.model.ReactModuleInfo
 import com.facebook.react.module.model.ReactModuleInfoProvider
 import java.util.HashMap
 
-class GoogleAuthPackage : BaseReactPackage() {
+class RNGoogleSignInPackage : BaseReactPackage() {
   override fun getModule(name: String, reactContext: ReactApplicationContext): NativeModule? {
-    return if (name == GoogleAuthModule.NAME) {
-      GoogleAuthModule(reactContext)
+    return if (name == RNGoogleSignInModule.NAME) {
+      RNGoogleSignInModule(reactContext)
     } else {
       null
     }
@@ -19,9 +19,9 @@ class GoogleAuthPackage : BaseReactPackage() {
   override fun getReactModuleInfoProvider(): ReactModuleInfoProvider {
     return ReactModuleInfoProvider {
       val moduleInfos: MutableMap<String, ReactModuleInfo> = HashMap()
-      moduleInfos[GoogleAuthModule.NAME] = ReactModuleInfo(
-        GoogleAuthModule.NAME,
-        GoogleAuthModule.NAME,
+      moduleInfos[RNGoogleSignInModule.NAME] = ReactModuleInfo(
+        RNGoogleSignInModule.NAME,
+        RNGoogleSignInModule.NAME,
         false,  // canOverrideExistingModule
         false,  // needsEagerInit
         false,  // isCxxModule

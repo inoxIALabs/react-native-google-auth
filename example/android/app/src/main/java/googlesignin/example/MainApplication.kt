@@ -1,4 +1,4 @@
-package googleauth.example
+package googlesignin.example
 
 import android.app.Application
 import com.facebook.react.PackageList

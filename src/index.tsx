@@ -1,6 +1,6 @@
-import NativeGoogleAuth from './NativeGoogleAuth';
+import NativeGoogleSignIn from './NativeGoogleSignIn';
 
-export type GoogleAuthErrorCode =
+export type GoogleSignInErrorCode =
   | 'INVALID_CONFIG'
   | 'IN_PROGRESS'
   | 'NO_PRESENTER'
@@ -12,7 +12,7 @@ export type GoogleAuthErrorCode =
 
 let busy = false;
 
-function failure(code: GoogleAuthErrorCode) {
+function failure(code: GoogleSignInErrorCode) {
   return Object.assign(new Error(code), { code });
 }
 
@@ -27,7 +27,7 @@ async function signIn(webClientId: string): Promise<string | null> {
   if (busy) throw failure('IN_PROGRESS');
   busy = true;
   try {
-    const token = await NativeGoogleAuth.signIn(webClientId);
+    const token = await NativeGoogleSignIn.signIn(webClientId);
     if (token === null) return null;
     if (typeof token !== 'string' || !token.trim()) {
       throw failure('INVALID_CREDENTIAL');
@@ -43,10 +43,10 @@ async function signOut(): Promise<void> {
   if (busy) throw failure('IN_PROGRESS');
   busy = true;
   try {
-    await NativeGoogleAuth.signOut();
+    await NativeGoogleSignIn.signOut();
   } finally {
     busy = false;
   }
 }
 
-export const GoogleAuth = { signIn, signOut };
+export const GoogleSignIn = { signIn, signOut };

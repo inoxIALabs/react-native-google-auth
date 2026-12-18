@@ -3,7 +3,7 @@
 ## Supported versions
 
 InoxIA Labs provides security fixes for the latest stable release of
-`@inoxialabs/react-native-google-auth`. If you found a vulnerability in an
+`@inoxialabs/react-native-google-sign-in`. If you found a vulnerability in an
 older version or a development build, include the exact version or revision
 in your report. You can report it even if you cannot test the latest release.
 

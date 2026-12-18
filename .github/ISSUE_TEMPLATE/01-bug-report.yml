@@ -6,7 +6,7 @@ body:
     attributes:
       value: |
         This report is public. Remove credentials, tokens and personal data.
-        For suspected vulnerabilities, follow the [security policy](https://github.com/inoxialabs/react-native-google-auth/security/policy).
+        For suspected vulnerabilities, follow the [security policy](https://github.com/inoxialabs/react-native-google-sign-in/security/policy).
   - type: textarea
     id: behavior
     attributes:
