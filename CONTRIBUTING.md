@@ -1,6 +1,6 @@
 # Contributing to @inoxialabs/react-native-google-auth
 
-Welcome to Inoxia Labs. A clearer setup step, a reproducible bug report or a small test can help someone integrate Google Sign-In. You can contribute without a Google account or access to both mobile platforms.
+Welcome to InoxIA Labs. A clearer setup step, a reproducible bug report or a small test can help someone integrate Google Sign-In. You can contribute without a Google account or access to both mobile platforms.
 
 ## Getting started
 

@@ -1,8 +1,18 @@
 import NativeGoogleAuth from './NativeGoogleAuth';
 
+export type GoogleAuthErrorCode =
+  | 'INVALID_CONFIG'
+  | 'IN_PROGRESS'
+  | 'NO_PRESENTER'
+  | 'NO_CREDENTIAL'
+  | 'PROVIDER_UNAVAILABLE'
+  | 'INVALID_CREDENTIAL'
+  | 'SIGN_IN_ERROR'
+  | 'SIGN_OUT_ERROR';
+
 let busy = false;
 
-function failure(code: string) {
+function failure(code: GoogleAuthErrorCode) {
   return Object.assign(new Error(code), { code });
 }
 

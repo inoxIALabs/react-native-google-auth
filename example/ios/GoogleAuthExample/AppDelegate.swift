@@ -20,6 +20,7 @@ class SceneDelegate: RCTDefaultReactNativeFactoryDelegate, UIWindowSceneDelegate
 
     let urls = connectionOptions.urlContexts
     let remaining = urls.filter { !GoogleAuthHandleURL($0.url) }
+    let consumedGoogleURL = remaining.count != urls.count
 
     dependencyProvider = RCTAppDependencyProvider()
     let factory = RCTReactNativeFactory(delegate: self)
@@ -29,8 +30,17 @@ class SceneDelegate: RCTDefaultReactNativeFactoryDelegate, UIWindowSceneDelegate
     factory.startReactNative(
       withModuleName: "GoogleAuthExample",
       in: window,
-      connectionOptions: remaining.count == urls.count ? connectionOptions : nil
+      connectionOptions: consumedGoogleURL ? nil : connectionOptions
     )
+    if consumedGoogleURL {
+      // The original options also contain the OAuth callback. Forward only unrelated links.
+      if !remaining.isEmpty {
+        RCTLinkingManager.scene(scene, openURLContexts: remaining)
+      }
+      for activity in connectionOptions.userActivities {
+        RCTLinkingManager.scene(scene, continue: activity)
+      }
+    }
   }
 
   func scene(_ scene: UIScene, openURLContexts contexts: Set<UIOpenURLContext>) {

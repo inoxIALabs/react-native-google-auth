@@ -29,23 +29,26 @@ public final class GoogleAuthSignIn: NSObject {
             client = id
         }
 
-        // GoogleSignIn raises an Objective-C exception for an unregistered scheme.
+        // Match GoogleSignIn's case-insensitive scheme check before presenting.
+        // An unregistered scheme raises an Objective-C exception in the SDK.
+        let expectedScheme = scheme(for: client)
         guard client.range(of: #"^[0-9]+-[a-zA-Z0-9_-]+\.apps\.googleusercontent\.com$"#,
                            options: .regularExpression) != nil,
               let types = bundle.object(forInfoDictionaryKey: "CFBundleURLTypes") as? [[String: Any]],
-              types.contains(where: {
-                  ($0["CFBundleURLSchemes"] as? [String])?.contains(scheme(for: client)) == true
+              types.contains(where: { type in
+                  let schemes = type["CFBundleURLSchemes"] as? [String] ?? []
+                  return schemes.contains { $0.lowercased() == expectedScheme }
               }) else { return nil }
         return client
     }
 
     private static func scheme(for clientID: String) -> String {
-        clientID.split(separator: ".").reversed().joined(separator: ".")
+        clientID.split(separator: ".").reversed().joined(separator: ".").lowercased()
     }
 
     @objc(handleURL:)
     public func handleURL(_ url: URL) -> Bool {
-        guard let scheme = url.scheme, scheme.hasPrefix("com.googleusercontent.apps."),
+        guard let scheme = url.scheme?.lowercased(), scheme.hasPrefix("com.googleusercontent.apps."),
               let client = Self.clientID(), scheme == Self.scheme(for: client) else { return false }
         _ = GIDSignIn.sharedInstance.handle(url)
         return true
