@@ -192,6 +192,8 @@ For example, render the button with `webClientId` from your app configuration.
 
 Call `signIn` from an explicit user action. There is no separate initialization step. Use the rejected error's `code` to decide how to handle a failure.
 
+TypeScript consumers can import `GoogleAuthErrorCode` with `import type` for the [documented error codes](docs/authentication-guide.md#outcomes). Check the caught value before reading its `code`.
+
 ## Test your integration
 
 1. Open the picker and cancel. The button should become available again without starting a session.
@@ -220,7 +222,7 @@ For feature requests, technical improvements or documentation feedback, [choose 
 
 ## Acknowledgments
 
-React Native Google Auth is an independent project by [Inoxia Labs](https://github.com/inoxialabs) designed to simplify Google Sign-In for apps built on React Native's New Architecture. [@JaMinsane](https://github.com/JaMinsane) is the project's lead maintainer.
+React Native Google Auth is an independent project by [InoxIA Labs](https://github.com/inoxialabs) designed to simplify Google Sign-In for apps built on React Native's New Architecture. [@JaMinsane](https://github.com/JaMinsane) is the project's lead maintainer.
 
 We thank [Ahmed Sbai](https://github.com/sbaiahmed1) for the [original implementation](https://github.com/sbaiahmed1/react-native-google-auth) on which this library is based.
 

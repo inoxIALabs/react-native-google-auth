@@ -1,8 +1,8 @@
-# Inoxia Labs Code of Conduct
+# InoxIA Labs Code of Conduct
 
 ## Our Commitment
 
-Inoxia Labs welcomes everyone who participates in good faith. Whether you are
+InoxIA Labs welcomes everyone who participates in good faith. Whether you are
 asking your first question or reviewing a release, you deserve the same respect
 regardless of your identity, background, abilities or experience.
 
@@ -26,7 +26,7 @@ regardless of your identity, background, abilities or experience.
 
 ## Scope
 
-This code applies to everyone, including maintainers, in Inoxia Labs projects
+This code applies to everyone, including maintainers, in InoxIA Labs projects
 that adopt it. It covers issues, pull requests, code reviews, discussions and
 other project communications, as well as official representation of the project
 in public spaces.
@@ -56,7 +56,7 @@ return to the person affected.
 
 ## Attribution
 
-Inoxia Labs adapted [Contributor Covenant 3.0](https://www.contributor-covenant.org/version/3/0/),
+InoxIA Labs adapted [Contributor Covenant 3.0](https://www.contributor-covenant.org/version/3/0/),
 stewarded by the Organization for Ethical Source, to address privacy in technical
 contributions, reporting on GitHub and moderation by project maintainers.
 

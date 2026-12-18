@@ -1,6 +1,6 @@
 {
   "name": "@inoxialabs/react-native-google-auth",
-  "version": "1.0.0-rc.1",
+  "version": "1.0.0",
   "description": "Google sign-in for React Native using Android Credential Manager and GoogleSignIn-iOS via Swift Package Manager.",
   "main": "./lib/module/index.js",
   "types": "./lib/typescript/src/index.d.ts",
@@ -58,7 +58,7 @@
     "type": "git",
     "url": "git+https://github.com/inoxialabs/react-native-google-auth.git"
   },
-  "author": "Inoxia Labs",
+  "author": "InoxIA Labs",
   "contributors": [
     "JaMinsane (https://github.com/JaMinsane)"
   ],
