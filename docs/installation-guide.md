@@ -6,7 +6,9 @@ Use React Native 0.88 or later with the New Architecture. From your app's root d
 npm install @inoxialabs/react-native-google-sign-in
 ```
 
-Check `npx react-native config` for the library on both platforms. Remove competing wrappers that register Google sign-in modules or link GoogleSignIn. The [example](../example/README.md) resolves the library directly from this repository.
+Run `npx react-native config` and check that `@inoxialabs/react-native-google-sign-in` appears under `dependencies` with entries for Android and iOS. The JavaScript export is `GoogleSignIn` and the native module is `RNGoogleSignIn`.
+
+Remove competing wrappers that register Google sign-in modules or link GoogleSignIn. The [example](../example/README.md) resolves the library directly from this repository.
 
 ## Android
 
